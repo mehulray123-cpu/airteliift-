@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>One Altura Household</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #f3f4f8;
+      --panel: #ffffff;
+      --panel-tint: #f8f8fb;
+      --line: #e7e8ee;
+      --line-strong: #d9dae3;
+      --text: #191a22;
+      --text-dim: #6b6d7c;
+      --text-faint: #a3a5b3;
+      --red: #e0212c;
+      --red-dim: #fde8e9;
+      --red-line: #f6c9cc;
+      --gold: #b9790c;
+      --gold-dim: #fdf1dc;
+      --blue: #2f6fed;
+      --blue-dim: #e8f0ff;
+      --green: #18994f;
+      --green-dim: #e6f7ec;
+      --green-line: #bfe9cf;
+      --amber: #da7f25;
+      --amber-dim: #fee8d4;
+      --font-d: 'Sora', sans-serif;
+      --font-b: 'Inter', sans-serif;
+      --font-m: 'JetBrains Mono', monospace;
+      --shadow: 0 10px 30px -12px rgba(30,32,50,0.14);
+      --shadow-sm: 0 4px 14px -6px rgba(30,32,50,0.10);
+      --shadow-lg: 0 20px 50px -16px rgba(30,32,50,0.20);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(1000px 560px at 12% -10%, #fdeceb 0%, transparent 55%), 
+                  radial-gradient(900px 520px at 108% 15%, #eaf1ff 0%, transparent 55%), 
+                  var(--bg);
+      min-height: 100vh;
+      font-family: var(--font-b);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--red);
+      color: #fff;
+    }
+
+    *::-webkit-scrollbar { display: none; }
+    * { scrollbar-width: none; }
+
+    /* ===== PHONE FRAME ===== */
+    .phone-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: #fff;
+      border-radius: 52px;
+      border: 1px solid #e3e4ea;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 8px #fdfdfe, 0 0 0 9px #e7e8ee, 0 40px 90px -20px rgba(224,33,44,0.12), 0 30px 70px -30px rgba(30,32,50,0.18);
+    }
+
+    .notch {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 28px;
+      background: #101116;
+      border-radius: 20px;
+      z-index: 60;
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      border-radius: 38px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== STATUS BAR ===== */
+    .statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 26px 6px;
+      font-family: var(--font-m);
+      font-size: 12px;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .statusbar .icons {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    /* ===== VIEW STACK ===== */
+    .view-stack {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .view {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      padding: 4px 20px 120px;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .view.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* ===== TOPBAR & NAVIGATION ===== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-word {
+      font-family: var(--font-d);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-word span {
+      color: var(--red);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 9px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn .dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 1.5px solid var(--panel);
+    }
+
+    .eyebrow {
+      font-family: var(--font-m);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 6px;
+      display: block;
+      font-weight: 600;
+    }
+
+    h1.page-title {
+      font-family: var(--font-d);
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 3px;
+      letter-spacing: -0.01em;
+    }
+
+    .page-sub {
+      color: var(--text-dim);
+      font-size: 12.5px;
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-row:last-child {
+      border-bottom: none;
+    }
+
+    .card-row .label {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .card-row .value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ===== HEALTH SCORE ===== */
+    .health-score-card {
+      background: linear-gradient(135deg, #f0f1f6 0%, #fafbfc 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .health-indicator {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .health-light {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .health-light.green {
+      background: var(--green-dim);
+      color: var(--green);
+      box-shadow: 0 4px 12px rgba(24, 153, 79, 0.15);
+    }
+
+    .health-light.amber {
+      background: var(--amber-dim);
+      color: var(--amber);
+      box-shadow: 0 4px 12px rgba(218, 127, 37, 0.15);
+    }
+
+    .health-light.red {
+      background: var(--red-dim);
+      color: var(--red);
+      box-shadow: 0 4px 12px rgba(224, 33, 44, 0.15);
+    }
+
+    .health-info {
+      flex: 1;
+    }
+
+    .health-status {
+      font-family: var(--font-d);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .health-meta {
+      font-size: 11px;
+      color: var(--text-faint);
+      font-family: var(--font-m);
+    }
+
+    .health-trend {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* ===== DRIVERS & BLOCKERS ===== */
+    .factors-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 12px;
+    }
+
+    .factor-item {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+    }
+
+    .factor-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .factor-label {
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .factor-reason {
+      color: var(--text-faint);
+      font-size: 10px;
+      margin-top: 1px;
+      font-family: var(--font-m);
+    }
+
+    /* ===== ALERT & COACHING ===== */
+    .coach-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .coach-ic {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--red-dim);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .coach-ic.done {
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    .coach-txt {
+      flex: 1;
+    }
+
+    .coach-txt .name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .coach-txt .desc {
+      font-size: 10px;
+      color: var(--text-faint);
+      line-height: 1.4;
+      font-family: var(--font-m);
+    }
+
+    .coach-action {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .coach-action:active {
+      transform: scale(0.95);
+    }
+
+    .coach-action.done {
+      background: var(--green);
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    /* ===== NEXT BEST ACTION ===== */
+    .nba-card {
+      background: linear-gradient(135deg, #e8f0ff 0%, #f0e8ff 100%);
+      border: 1px solid var(--blue-line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .nba-header {
+      font-size: 10px;
+      font-family: var(--font-m);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .nba-action {
+      font-family: var(--font-d);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .nba-reason {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .nba-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nba-badge {
+      background: rgba(47, 111, 237, 0.12);
+      border: 1px solid rgba(47, 111, 237, 0.25);
+      color: var(--blue);
+      font-size: 9px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: var(--font-m);
+      font-weight: 600;
+    }
+
+    .nba-confidence {
+      background: rgba(24, 153, 79, 0.12);
+      border: 1px solid rgba(24, 153, 79, 0.25);
+      color: var(--green);
+    }
+
+    .nba-btn {
+      width: 100%;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .nba-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ===== MEMBERSHIP ===== */
+    .membership-hero {
+      background: linear-gradient(135deg, #e0a63a 0%, #b9790c 60%, #8a5a06 100%);
+      border-radius: 20px;
+      padding: 20px;
+      color: #fff;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(185, 121, 12, 0.20);
+    }
+
+    .mem-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .mem-crest {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .mem-badge {
+      font-size: 9px;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: var(--font-m);
+      font-weight: 600;
+    }
+
+    .mem-name {
+      font-family: var(--font-d);
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    .mem-meta {
+      font-size: 11px;
+      opacity: 0.9;
+      font-family: var(--font-m);
+    }
+
+    .mem-progress {
+      margin-top: 12px;
+    }
+
+    .mem-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      opacity: 0.85;
+      margin-bottom: 6px;
+      font-family: var(--font-m);
+    }
+
+    .mem-progress-bar {
+      height: 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.22);
+      overflow: hidden;
+    }
+
+    .mem-progress-fill {
+      height: 100%;
+      background: #fff;
+      border-radius: 6px;
+      transition: width 0.5s ease;
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 22px 0 11px;
+    }
+
+    .section-head h3 {
+      font-family: var(--font-d);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-head .tag {
+      font-size: 9.5px;
+      color: var(--text-faint);
+      font-family: var(--font-m);
+      letter-spacing: 0.06em;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      margin-top: 12px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-left: 2px solid var(--line);
+      padding-left: 14px;
+      margin-left: 6px;
+    }
+
+    .timeline-item:last-child {
+      border-left-color: transparent;
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      flex-shrink: 0;
+      position: relative;
+      left: -17px;
+      margin-top: 2px;
+    }
+
+    .timeline-item.completed .timeline-dot {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .timeline-item.pending .timeline-dot {
+      background: var(--amber-dim);
+      border-color: var(--amber);
+    }
+
+    .timeline-content {
+      flex: 1;
+      padding-bottom: 2px;
+    }
+
+    .timeline-time {
+      font-size: 10px;
+      color: var(--text-faint);
+      font-family: var(--font-m);
+      margin-bottom: 2px;
+    }
+
+    .timeline-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1px;
+    }
+
+    .timeline-desc {
+      font-size: 10px;
+      color: var(--text-faint);
+      line-height: 1.3;
+    }
+
+    /* ===== BOTTOM NAV ===== */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to top, var(--bg), rgba(243,244,248,0.8));
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 12px 0 16px;
+      backdrop-filter: blur(20px);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--text-faint);
+      transition: all 0.3s ease;
+      flex: 1;
+      position: relative;
+    }
+
+    .nav-item.active {
+      color: var(--red);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+    }
+
+    .nav-label {
+      font-size: 9px;
+      font-family: var(--font-m);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* ===== HOUSEHOLD MEMBER ===== */
+    .member-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .member-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--panel-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .member-info {
+      flex: 1;
+    }
+
+    .member-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .member-role {
+      font-size: 10px;
+      color: var(--text-faint);
+      margin-top: 1px;
+      font-family: var(--font-m);
+    }
+
+    .member-status {
+      font-size: 8px;
+      background: var(--green-dim);
+      color: var(--green);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-family: var(--font-m);
+    }
+
+    /* ===== ONE BILL ===== */
+    .bill-header {
+      text-align: center;
+      padding: 16px 0 12px;
+      border-bottom: 2px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .bill-month {
+      font-size: 10px;
+      color: var(--text-faint);
+      font-family: var(--font-m);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .bill-total {
+      font-family: var(--font-d);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .bill-period {
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .bill-row:last-child {
+      border-bottom: none;
+    }
+
+    .bill-label {
+      color: var(--text-dim);
+    }
+
+    .bill-amount {
+      color: var(--text);
+      font-weight: 600;
+      font-family: var(--font-m);
+    }
+
+    .bill-saving {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* ===== BUNDLE ===== */
+    .bundle-card {
+      background: linear-gradient(135deg, rgba(47,111,237,0.06) 0%, rgba(124,77,255,0.06) 100%);
+      border: 1px solid var(--blue-line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .bundle-name {
+      font-family: var(--font-d);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .bundle-contents {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .bundle-item {
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bundle-item:before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .bundle-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(47,111,237,0.1);
+    }
+
+    .bundle-cost {
+      font-size: 10px;
+      color: var(--text-faint);
+    }
+
+    .bundle-amount {
+      font-family: var(--font-d);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .bundle-btn {
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .bundle-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ===== TOAST ===== */
+    #toast-host {
+      position: fixed;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--text);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 8px;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--panel);
+      border-radius: 24px 24px 0 0;
+      max-height: 80vh;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+      z-index: 101;
+    }
+
+    .modal-overlay.show .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--line-strong);
+      border-radius: 2px;
+      margin: 12px auto;
+    }
+
+    .modal-content {
+      padding: 0 20px 40px;
+    }
+
+    .modal-title {
+      font-family: var(--font-d);
+      font-size: 18px;
+      font-weight: 700;
+      margin: 16px 0 12px;
+      color: var(--text);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--panel-tint);
+      border: none;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .card { animation: slideUp 0.4s ease backwards; }
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.15s; }
+    .card:nth-child(4) { animation-delay: 0.2s; }
+    .card:nth-child(5) { animation-delay: 0.25s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1200px) {
+      body { padding: 20px 8px; }
+      .phone { box-shadow: 0 20px 60px -10px rgba(224,33,44,0.15); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        
+        <!-- STATUS BAR -->
+        <div class="statusbar">
+          <div style="font-weight: 600;">9:41</div>
+          <div class="icons">
+            <span>📶</span>
+            <span>📡</span>
+            <span>🔋</span>
+          </div>
+        </div>
+
+        <!-- VIEW STACK -->
+        <div class="view-stack">
+
+          <!-- HOME VIEW -->
+          <div class="view active" id="view-home">
+            <div class="topbar">
+              <div class="brand">
+                <div class="brand-word">Altura<span>.</span></div>
+              </div>
+              <div class="top-actions">
+                <div class="icon-btn" onclick="openSettings()">⚙️</div>
+                <div class="icon-btn" onclick="openNotifications()">🔔<div class="dot"></div></div>
+              </div>
+            </div>
+
+            <span class="eyebrow">Your Household</span>
+            <h1 class="page-title">Welcome back, Priya</h1>
+            <p class="page-sub">Everything running smoothly · 3 active services</p>
+
+            <!-- TODAY'S ALERTS -->
+            <div class="section-head">
+              <h3>Today's Highlights</h3>
+            </div>
+
+            <!-- HEALTH SCORE CARD -->
+            <div class="health-score-card">
+              <div class="health-indicator">
+                <div class="health-light green">●</div>
+                <div class="health-info">
+                  <div class="health-status">Household Health: Green</div>
+                  <div class="health-meta">Strong commitment · Reliable payments</div>
+                  <div class="health-trend">↑ Improved from Amber 30 days ago</div>
+                </div>
+              </div>
+
+              <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.05);">
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); margin-bottom: 8px;">Key Drivers</div>
+                <div class="factors-list">
+                  <div class="factor-item">
+                    <div class="factor-label">✓ 3 Active Services</div>
+                    <div class="factor-reason">Postpaid + Broadband + OTT</div>
+                  </div>
+                  <div class="factor-item">
+                    <div class="factor-label">✓ 12 Months Clean Anchor</div>
+                    <div class="factor-reason">100% payment record</div>
+                  </div>
+                  <div class="factor-item">
+                    <div class="factor-label">✓ Zero Open Complaints</div>
+                    <div class="factor-reason">Last resolved 45 days ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- NEXT BEST ACTION -->
+            <div class="section-head">
+              <h3>AI Recommendation</h3>
+              <span class="tag">Why you're seeing this</span>
+            </div>
+
+            <div class="nba-card">
+              <div class="nba-header">🎯 Next Best Action</div>
+              <div class="nba-action">Upgrade to Device Protection</div>
+              <div class="nba-reason">Your household added a new device on WiFi (iPhone 15 Pro). Protect against accidental damage & theft.</div>
+              
+              <div class="nba-meta">
+                <div class="nba-badge">Signals: New device, ₹95k+ phone</div>
+                <div class="nba-badge nba-confidence">92% Confidence</div>
+              </div>
+              
+              <button class="nba-btn" onclick="showToast('Opening Device Protection offer')">Learn More</button>
+            </div>
+
+            <!-- MEMBER ACTIVITIES -->
+            <div class="section-head">
+              <h3>Household Activity</h3>
+            </div>
+
+            <div class="coach-row">
+              <div class="coach-ic done">✓</div>
+              <div class="coach-txt">
+                <div class="name">Scam Call Blocked</div>
+                <div class="desc">We blocked 1 fraudulent call to Dad's number this morning</div>
+              </div>
+            </div>
+
+            <div class="coach-row">
+              <div class="coach-ic">🔔</div>
+              <div class="coach-txt">
+                <div class="name">WiFi Health Check Due</div>
+                <div class="desc">It's been 45 days since last check. Ensure your broadband is running optimally.</div>
+              </div>
+              <button class="coach-action" onclick="scheduleWiFiCheck()">Schedule</button>
+            </div>
+
+            <div class="coach-row">
+              <div class="coach-ic done">✓</div>
+              <div class="coach-txt">
+                <div class="name">AutoPay Active</div>
+                <div class="desc">Your postpaid bill is protected · Next charge: ₹499 on 28th</div>
+              </div>
+            </div>
+
+            <!-- CONNECTED SERVICES -->
+            <div class="section-head">
+              <h3>Connected Services</h3>
+            </div>
+
+            <div class="card">
+              <div class="card-row">
+                <div class="label">📱 Postpaid (Primary)</div>
+                <div class="value" style="color: var(--green);">Active</div>
+              </div>
+              <div class="card-row">
+                <div class="label">📶 Broadband 100 Mbps</div>
+                <div class="value" style="color: var(--green);">Active</div>
+              </div>
+              <div class="card-row">
+                <div class="label">🎬 Prime + Netflix</div>
+                <div class="value" style="color: var(--green);">Active</div>
+              </div>
+              <div class="card-row">
+                <div class="label" style="color: var(--text-faint);">🏥 Protection Package</div>
+                <div class="value" style="color: var(--text-faint);">Not subscribed</div>
+              </div>
+            </div>
+
+            <!-- CURRENT SAVINGS -->
+            <div class="section-head">
+              <h3>Your Savings</h3>
+            </div>
+
+            <div class="card">
+              <div class="card-row">
+                <div class="label">This Month</div>
+                <div class="value" style="color: var(--green);">₹186 saved</div>
+              </div>
+              <div class="card-row">
+                <div class="label">This Year</div>
+                <div class="value" style="color: var(--green); font-family: var(--font-d);">₹2,340</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- HOUSEHOLD VIEW -->
+          <div class="view" id="view-household">
+            <div class="topbar">
+              <h1 class="page-title">Your Household</h1>
+              <div class="top-actions">
+                <div class="icon-btn" onclick="openAddMember()">➕</div>
+              </div>
+            </div>
+
+            <span class="eyebrow">Household Members</span>
+            <p class="page-sub">3 members · 1 admin</p>
+
+            <div class="member-card">
+              <div class="member-avatar">👩</div>
+              <div class="member-info">
+                <div class="member-name">Priya Sharma</div>
+                <div class="member-role">Primary Admin</div>
+              </div>
+              <div class="member-status">Active</div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">👨‍🦱</div>
+              <div class="member-info">
+                <div class="member-name">Rajesh Sharma</div>
+                <div class="member-role">Family Member</div>
+              </div>
+              <div class="member-status">Active</div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-avatar">👦</div>
+              <div class="member-info">
+                <div class="member-name">Arjun Sharma</div>
+                <div class="member-role">Dependent</div>
+              </div>
+              <div class="member-status">Active</div>
+            </div>
+
+            <!-- HOUSEHOLD INTELLIGENCE -->
+            <div class="section-head" style="margin-top: 28px;">
+              <h3>Household Timeline</h3>
+            </div>
+
+            <div class="timeline">
+              <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-time">30 days ago</div>
+                  <div class="timeline-title">Household Created</div>
+                  <div class="timeline-desc">Priya invited the family via QR code</div>
+                </div>
+              </div>
+
+              <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-time">28 days ago</div>
+                  <div class="timeline-title">Upgraded to Postpaid</div>
+                  <div class="timeline-desc">Billing Anchor established · AutoPay enabled</div>
+                </div>
+              </div>
+
+              <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-time">20 days ago</div>
+                  <div class="timeline-title">Broadband Installed</div>
+                  <div class="timeline-desc">100 Mbps fiber connection activated</div>
+                </div>
+              </div>
+
+              <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-time">14 days ago</div>
+                  <div class="timeline-title">OTT Bundle Added</div>
+                  <div class="timeline-desc">Prime + Netflix activated via Household+</div>
+                </div>
+              </div>
+
+              <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-time">3 days ago</div>
+                  <div class="timeline-title">Health Score: Green</div>
+                  <div class="timeline-desc">Upgraded from Amber due to consistent payments</div>
+                </div>
+              </div>
+
+              <div class="timeline-item pending">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-time">Upcoming</div>
+                  <div class="timeline-title">Next Milestone: Payment Bank Access</div>
+                  <div class="timeline-desc">Unlock at 12 months clean anchor + Green health</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- MEMBERSHIP VIEW -->
+          <div class="view" id="view-membership">
+            <div class="topbar">
+              <h1 class="page-title">Membership</h1>
+            </div>
+
+            <span class="eyebrow">Your Plan</span>
+
+            <div class="membership-hero">
+              <div class="mem-top">
+                <div>
+                  <div class="mem-crest">🏠</div>
+                  <div class="mem-name">Household+</div>
+                  <div class="mem-meta">₹999/year • Active</div>
+                </div>
+                <div class="mem-badge">Gold Tier</div>
+              </div>
+
+              <div class="mem-progress">
+                <div class="mem-progress-label">
+                  <span>Services held</span>
+                  <span>3 of 3</span>
+                </div>
+                <div class="mem-progress-bar">
+                  <div class="mem-progress-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BENEFITS -->
+            <div class="section-head">
+              <h3>Your Benefits</h3>
+            </div>
+
+            <div class="card">
+              <div style="margin-bottom: 12px;">
+                <div style="font-weight: 600; font-size: 12px; color: var(--text); margin-bottom: 4px;">🛡 Protection</div>
+                <div style="font-size: 11px; color: var(--text-dim); line-height: 1.4;">Cyber fraud insurance · Device protection · Child safety controls · Scam call blocking</div>
+              </div>
+              
+              <div style="margin-bottom: 12px; padding-top: 12px; border-top: 1px solid var(--line);">
+                <div style="font-weight: 600; font-size: 12px; color: var(--text); margin-bottom: 4px;">🎬 Entertainment</div>
+                <div style="font-size: 11px; color: var(--text-dim); line-height: 1.4;">Prime Video included · Monthly OTT swap · Family data pooling · 2GB rollover</div>
+              </div>
+
+              <div style="padding-top: 12px; border-top: 1px solid var(--line);">
+                <div style="font-weight: 600; font-size: 12px; color: var(--text); margin-bottom: 4px;">💼 Care</div>
+                <div style="font-size: 11px; color: var(--text-dim); line-height: 1.4;">Priority support window · WiFi health checks · 50GB family cloud · Bill shock cap</div>
+              </div>
+            </div>
+
+            <!-- JOURNEY PROGRESS -->
+            <div class="section-head" style="margin-top: 28px;">
+              <h3>Relationship Journey</h3>
+            </div>
+
+            <div class="timeline">
+              <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title">1. Connect</div>
+                  <div class="timeline-desc">Create free household account · Completed 30 days ago</div>
+                </div>
+              </div>
+
+              <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title">2. Organize</div>
+                  <div class="timeline-desc">See one household bill · Completed 20 days ago</div>
+                </div>
+              </div>
+
+              <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title">3. Upgrade</div>
+                  <div class="timeline-desc">Join Household+ membership · Completed 14 days ago</div>
+                </div>
+              </div>
+
+              <div class="timeline-item pending">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title">4. Trust with Money</div>
+                  <div class="timeline-desc">Payment Bank access · Unlocks when: 12 mo clean anchor + Green health</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BILL OF RIGHTS -->
+            <div class="section-head" style="margin-top: 28px;">
+              <h3>Your Bill of Rights</h3>
+            </div>
+
+            <div class="coach-row" style="margin-bottom: 8px;">
+              <div class="coach-ic done" style="width: 28px; height: 28px; font-size: 12px; margin: 0;">✓</div>
+              <div class="coach-txt" style="margin: 0;">
+                <div class="name" style="font-size: 11px; margin: 0;">Leave any service anytime, zero penalty</div>
+              </div>
+            </div>
+
+            <div class="coach-row" style="margin-bottom: 8px;">
+              <div class="coach-ic done" style="width: 28px; height: 28px; font-size: 12px; margin: 0;">✓</div>
+              <div class="coach-txt" style="margin: 0;">
+                <div class="name" style="font-size: 11px; margin: 0;">Bundled prices locked for 24 months</div>
+              </div>
+            </div>
+
+            <div class="coach-row" style="margin-bottom: 8px;">
+              <div class="coach-ic done" style="width: 28px; height: 28px; font-size: 12px; margin: 0;">✓</div>
+              <div class="coach-txt" style="margin: 0;">
+                <div class="name" style="font-size: 11px; margin: 0;">Monthly OTT swap on Household+</div>
+              </div>
+            </div>
+
+            <div class="coach-row" style="margin-bottom: 8px;">
+              <div class="coach-ic done" style="width: 28px; height: 28px; font-size: 12px; margin: 0;">✓</div>
+              <div class="coach-txt" style="margin: 0;">
+                <div class="name" style="font-size: 11px; margin: 0;">One-tap downgrade, no retention call</div>
+              </div>
+            </div>
+
+            <div class="coach-row">
+              <div class="coach-ic done" style="width: 28px; height: 28px; font-size: 12px; margin: 0;">✓</div>
+              <div class="coach-txt" style="margin: 0;">
+                <div class="name" style="font-size: 11px; margin: 0;">Consent-first AI · View, edit, delete anytime</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- BILL VIEW -->
+          <div class="view" id="view-bill">
+            <div class="topbar">
+              <h1 class="page-title">Your Bill</h1>
+              <div class="top-actions">
+                <div class="icon-btn" onclick="showToast('Downloading bill...')">⬇️</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="bill-header">
+                <div class="bill-month">December 2024</div>
+                <div class="bill-total">₹1,928</div>
+                <div class="bill-period">Due: 28 Dec 2024</div>
+              </div>
+
+              <div style="margin-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line);">
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); margin-bottom: 8px;">Service Charges</div>
+                
+                <div class="bill-row">
+                  <span class="bill-label">Postpaid Base Plan</span>
+                  <span class="bill-amount">₹499</span>
+                </div>
+
+                <div class="bill-row">
+                  <span class="bill-label">Broadband 100 Mbps</span>
+                  <span class="bill-amount">₹799</span>
+                </div>
+
+                <div class="bill-row">
+                  <span class="bill-label">OTT Bundle (Prime+Netflix)</span>
+                  <span class="bill-amount">₹299</span>
+                </div>
+
+                <div class="bill-row">
+                  <span class="bill-label">Household+ Membership</span>
+                  <span class="bill-amount" style="color: var(--amber);">Complimentary</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line);">
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); margin-bottom: 8px;">Adjustments</div>
+                
+                <div class="bill-row">
+                  <span class="bill-label">Household Bundling Discount</span>
+                  <span class="bill-saving">−₹186</span>
+                </div>
+
+                <div class="bill-row">
+                  <span class="bill-label">AutoPay Discount</span>
+                  <span class="bill-saving">−₹103</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 14px; padding-bottom: 14px; border-bottom: 2px solid var(--line);">
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); margin-bottom: 8px;">Savings Ledger</div>
+                
+                <div class="bill-row">
+                  <span class="bill-label">Separate cost</span>
+                  <span class="bill-amount">₹2,340</span>
+                </div>
+
+                <div class="bill-row">
+                  <span class="bill-label">You paid</span>
+                  <span class="bill-amount">₹1,928</span>
+                </div>
+
+                <div class="bill-row">
+                  <span class="bill-label" style="font-weight: 700; color: var(--green);">Your savings this month</span>
+                  <span class="bill-saving" style="font-size: 13px;">₹412</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 14px;">
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); margin-bottom: 8px;">Year-to-Date</div>
+                <div class="bill-row" style="border: none;">
+                  <span class="bill-label">Total savings in 2024</span>
+                  <span class="bill-saving" style="font-size: 13px; font-weight: 700;">₹4,680</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAYMENT STATUS -->
+            <div class="section-head">
+              <h3>Payment Status</h3>
+            </div>
+
+            <div class="card">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                  <div style="font-weight: 600; color: var(--text); margin-bottom: 2px;">AutoPay Active</div>
+                  <div style="font-size: 11px; color: var(--text-faint);">₹1,928 on 28 Dec</div>
+                </div>
+                <div style="font-weight: 700; color: var(--green);">✓ Secured</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- INSIGHTS VIEW -->
+          <div class="view" id="view-insights">
+            <div class="topbar">
+              <h1 class="page-title">Recommendations</h1>
+            </div>
+
+            <span class="eyebrow">AI-Powered Bundles</span>
+            <p class="page-sub">Personalized based on your household</p>
+
+            <div class="section-head">
+              <h3>Recommended for You</h3>
+            </div>
+
+            <!-- BUNDLE 1: SURVEILLANCE + PROTECTION -->
+            <div class="bundle-card">
+              <div class="bundle-name">🏠 Home Security Bundle</div>
+              <div class="bundle-contents">
+                <div class="bundle-item">CCTV Surveillance (1 camera)</div>
+                <div class="bundle-item">24/7 Cloud Recording</div>
+                <div class="bundle-item">Device Protection (3 devices)</div>
+                <div class="bundle-item">Emergency Support</div>
+              </div>
+              <div class="bundle-price">
+                <div>
+                  <div class="bundle-cost">Separate cost</div>
+                  <div style="font-size: 10px; color: var(--text-faint); margin-top: 1px;">₹1,299</div>
+                </div>
+                <div style="text-align: right;">
+                  <div class="bundle-cost">Your price</div>
+                  <div class="bundle-amount">₹599</div>
+                </div>
+              </div>
+              <div style="font-size: 10px; color: var(--text-faint); margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(47,111,237,0.1);">
+                <span style="color: var(--green); font-weight: 700;">Why: </span>New device detected on your WiFi (iPhone 15 Pro) + 3+ services active = eligible
+              </div>
+              <button class="bundle-btn" onclick="showToast('Exploring Home Security Bundle...')">View Details</button>
+            </div>
+
+            <!-- BUNDLE 2: FAMILY PLAN -->
+            <div class="bundle-card">
+              <div class="bundle-name">👨‍👩‍👧‍👦 Family Safety Bundle</div>
+              <div class="bundle-contents">
+                <div class="bundle-item">Child Safety Controls</div>
+                <div class="bundle-item">Elder Monitoring Alerts</div>
+                <div class="bundle-item">Family Location Sharing</div>
+                <div class="bundle-item">Screen Time Management</div>
+              </div>
+              <div class="bundle-price">
+                <div>
+                  <div class="bundle-cost">Monthly cost</div>
+                  <div style="font-size: 10px; color: var(--text-faint); margin-top: 1px;">₹199</div>
+                </div>
+                <div style="text-align: right;">
+                  <div class="bundle-cost">Complimentary for you</div>
+                  <div class="bundle-amount" style="color: var(--green);">Free</div>
+                </div>
+              </div>
+              <div style="font-size: 10px; color: var(--text-faint); margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(47,111,237,0.1);">
+                <span style="color: var(--green); font-weight: 700;">Why: </span>Household+ membership includes all safety features
+              </div>
+              <button class="bundle-btn" onclick="showToast('Activating Family Safety Bundle...')">Activate Now</button>
+            </div>
+
+            <!-- BUNDLE 3: UPGRADE PATH -->
+            <div class="bundle-card" style="opacity: 0.7;">
+              <div class="bundle-name">🎯 Payment Bank Starter</div>
+              <div class="bundle-contents">
+                <div class="bundle-item">Secure Savings Account</div>
+                <div class="bundle-item">Instant Fund Transfers</div>
+                <div class="bundle-item">Bill Payment Hub</div>
+                <div class="bundle-item">Buy Now Pay Later (₹50k limit)</div>
+              </div>
+              <div class="bundle-price">
+                <div>
+                  <div class="bundle-cost">Available at</div>
+                  <div style="font-size: 10px; color: var(--text-faint); margin-top: 1px;">Stage 4 - Trust</div>
+                </div>
+              </div>
+              <div style="font-size: 10px; color: var(--text-faint); margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(47,111,237,0.1);">
+                <span style="color: var(--amber); font-weight: 700;">Unlock in: </span>2 months (when you complete 12 months clean Anchor)
+              </div>
+              <button class="bundle-btn" style="opacity: 0.5; cursor: not-allowed;" disabled>Coming Soon</button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <div class="bottom-nav">
+          <div class="nav-item active" onclick="switchView('home')">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Home</div>
+          </div>
+          <div class="nav-item" onclick="switchView('household')">
+            <div class="nav-icon">👥</div>
+            <div class="nav-label">Household</div>
+          </div>
+          <div class="nav-item" onclick="switchView('membership')">
+            <div class="nav-icon">⭐</div>
+            <div class="nav-label">Membership</div>
+          </div>
+          <div class="nav-item" onclick="switchView('bill')">
+            <div class="nav-icon">📄</div>
+            <div class="nav-label">Bill</div>
+          </div>
+          <div class="nav-item" onclick="switchView('insights')">
+            <div class="nav-icon">✨</div>
+            <div class="nav-label">Insights</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-host"></div>
+
+  <!-- MODAL OVERLAY -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+
+  <script>
+    // STATE MANAGEMENT
+    const state = {
+      currentView: 'home',
+      notifications: true,
+      settingsOpen: false
+    };
+
+    // NAVIGATION
+    function switchView(viewName) {
+      // Hide all views
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      
+      // Show target view
+      document.getElementById(`view-${viewName}`).classList.add('active');
+      
+      // Update nav items
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      event.target.closest('.nav-item').classList.add('active');
+      
+      state.currentView = viewName;
+    }
+
+    // TOAST NOTIFICATIONS
+    function showToast(message) {
+      const host = document.getElementById('toast-host');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<span class="dot"></span>${message}`;
+      host.appendChild(toast);
+      
+      requestAnimationFrame(() => toast.classList.add('show'));
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // MODAL FUNCTIONS
+    function openSettings() {
+      showToast('Opening Settings');
+    }
+
+    function openNotifications() {
+      showToast('You have 2 new notifications');
+    }
+
+    function openAddMember() {
+      showToast('Invite a family member');
+    }
+
+    function scheduleWiFiCheck() {
+      showToast('WiFi check scheduled for tomorrow at 2 PM');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.remove('show');
+    }
+
+    // ANIMATIONS
+    window.addEventListener('load', () => {
+      // Stagger card animations
+      document.querySelectorAll('.card').forEach((card, index) => {
+        setTimeout(() => {
+          card.style.animation = 'slideUp 0.4s ease forwards';
+        }, index * 50);
+      });
+    });
+
+    // PULL TO REFRESH SIMULATION
+    let startY = 0;
+    document.querySelector('.view-stack').addEventListener('touchstart', (e) => {
+      startY = e.touches[0].clientY;
+    });
+
+    document.querySelector('.view-stack').addEventListener('touchmove', (e) => {
+      const currentY = e.touches[0].clientY;
+      const diff = currentY - startY;
+      
+      if (diff > 80) {
+        showToast('Refreshing...');
+        setTimeout(() => showToast('All data synced'), 1000);
+        startY = currentY;
+      }
+    });
+  </script>
+
+</body>
+</html>
